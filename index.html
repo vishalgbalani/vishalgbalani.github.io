@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishal Balani — AI Agent Portfolio</title>
+    <meta name="description" content="8 AI agents built from scratch by Vishal Balani — a Product Leader solving real PM problems with AI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0A0A0B;
+            --bg-secondary: #111113;
+            --bg-card: #16161A;
+            --bg-card-hover: #1C1C21;
+            --border: #2A2A30;
+            --border-hover: #3A3A42;
+            --text-primary: #EDEDEF;
+            --text-secondary: #8B8B92;
+            --text-tertiary: #5C5C63;
+            --accent: #6366F1;
+            --accent-soft: rgba(99, 102, 241, 0.12);
+            --accent-glow: rgba(99, 102, 241, 0.25);
+            --green: #22C55E;
+            --green-soft: rgba(34, 197, 94, 0.12);
+            --amber: #F59E0B;
+            --amber-soft: rgba(245, 158, 11, 0.12);
+            --cyan: #06B6D4;
+            --cyan-soft: rgba(6, 182, 212, 0.12);
+            --rose: #F43F5E;
+            --rose-soft: rgba(244, 63, 94, 0.12);
+            --purple: #A855F7;
+            --purple-soft: rgba(168, 85, 247, 0.12);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 11, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            padding: 140px 24px 80px;
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+
+        .hero-label .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, var(--accent) 0%, #A78BFA 50%, #EC4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 560px;
+            line-height: 1.7;
+            margin-bottom: 36px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-tertiary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* ── BUILDS SECTION ── */
+        .section {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .section-header p {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        /* ── BUILD CARDS ── */
+        .builds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 16px;
+        }
+
+        .build-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .build-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--card-accent, var(--accent));
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+
+        .build-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+
+        .build-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .build-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-tertiary);
+            padding: 4px 10px;
+            background: var(--bg-secondary);
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .build-status {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 100px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .status-live {
+            color: var(--green);
+            background: var(--green-soft);
+        }
+
+        .status-code {
+            color: var(--amber);
+            background: var(--amber-soft);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            line-height: 1.3;
+        }
+
+        .card-subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            flex-grow: 1;
+        }
+
+        .card-lesson {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            padding: 12px 14px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+            border-left: 2px solid var(--card-accent, var(--accent));
+        }
+
+        .card-lesson strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .tech-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .card-links {
+            display: flex;
+            gap: 12px;
+            padding-top: 4px;
+        }
+
+        .card-link {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: opacity 0.2s;
+        }
+
+        .card-link:hover {
+            opacity: 0.8;
+        }
+
+        .card-link svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* ── ABOUT SECTION ── */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .about-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+        }
+
+        .about-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .about-card p, .about-card li {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        .about-card-wide {
+            grid-column: 1 / -1;
+        }
+
+        .about-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .about-card li::before {
+            content: '→ ';
+            color: var(--accent);
+        }
+
+        .career-timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .career-role {
+            padding: 16px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .career-company {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .career-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        .career-detail {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin-top: 4px;
+        }
+
+        .career-education {
+            font-size: 13px;
+            color: var(--text-secondary);
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 40px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-text {
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .builds-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding-top: 110px;
+            }
+
+            .nav-links .hide-mobile {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">VB</a>
+        <div class="nav-links">
+            <a href="#builds">Builds</a>
+            <a href="#about" class="hide-mobile">About</a>
+            <a href="https://github.com/vishalgbalani" target="_blank">GitHub</a>
+            <a href="https://www.linkedin.com/in/vishalbalani/" target="_blank">LinkedIn</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-label">
+        <span class="dot"></span>
+        Building in public
+    </div>
+    <h1>AI agents that solve<br><span class="gradient">real PM problems.</span></h1>
+    <p class="hero-desc">
+        I'm Vishal Balani — a Product Leader with 16+ years shipping ML platforms, marketplaces, and supply chain systems across 19 countries. I build AI tools to sharpen the craft.
+    </p>
+    <div class="hero-stats">
+        <div class="stat">
+            <span class="stat-number">8</span>
+            <span class="stat-label">Agents Built</span>
+        </div>
+        <div class="stat">
+            <span class="stat-number">8</span>
+            <span class="stat-label">Live Demos</span>
+        </div>
+        <div class="stat">
+            <span class="stat-number">16+</span>
+            <span class="stat-label">Years in Product</span>
+        </div>
+    </div>
+</section>
+
+<!-- BUILDS -->
+<section class="section" id="builds">
+    <div class="section-header">
+        <h2>The Builds</h2>
+        <p>Each tool solves a problem I've hit as a PM. Newest first.</p>
+    </div>
+
+    <div class="builds-grid">
+
+        <!-- Build 8 -->
+        <div class="build-card" style="--card-accent: var(--cyan);">
+            <div class="card-top">
+                <span class="build-number">Build 08</span>
+                <span class="build-status status-live">Live</span>
+            </div>
+            <div class="card-title">Ask My Docs</div>
+            <div class="card-subtitle">AI Research Assistant</div>
+            <p class="card-desc">
+                Upload a PRD, strategy doc, or research report — ask questions, get cited answers. RAG pipeline with document chunking, vector retrieval, and grounded generation. Supports PDF, DOCX, and text paste.
+            </p>
+            <div class="card-lesson">
+                <strong>Key insight:</strong> Tables are invisible to naive document parsing. You have to walk the XML body to get both paragraphs and tables — otherwise half your document is missing.
+            </div>
+            <div class="tech-pills">
+                <span class="pill">FastAPI</span>
+                <span class="pill">OpenAI Embeddings</span>
+                <span class="pill">GPT-4o-mini</span>
+                <span class="pill">NumPy</span>
+                <span class="pill">python-docx</span>
+            </div>
+            <div class="card-links">
+                <a href="https://web-production-8d2b4.up.railway.app" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    Live Demo
+                </a>
+                <a href="https://github.com/vishalgbalani/ask-my-docs" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    Code
+                </a>
+            </div>
+        </div>
+
+        <!-- Build 7 -->
+        <div class="build-card" style="--card-accent: var(--rose);">
+            <div class="card-top">
+                <span class="build-number">Build 07</span>
+                <span class="build-status status-live">Live</span>
+            </div>
+            <div class="card-title">Decision Quality Auditor</div>
+            <div class="card-subtitle">Decision Analysis Agent</div>
+            <p class="card-desc">
+                Paste a decision document and get an audit across trust boundaries, decision quality, approval requirements, and evidence strength. Surfaces the gaps teams miss when they're too close to the problem.
+            </p>
+            <div class="card-lesson">
+                <strong>Key insight:</strong> The hardest part isn't scoring decisions — it's defining trust boundaries. Who's accountable vs. who's consulted changes the entire risk profile.
+            </div>
+            <div class="tech-pills">
+                <span class="pill">FastAPI</span>
+                <span class="pill">OpenAI Agents SDK</span>
+                <span class="pill">GPT-4o-mini</span>
+                <span class="pill">Pydantic</span>
+            </div>
+            <div class="card-links">
+                <a href="https://web-production-b53b9.up.railway.app" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    Live Demo
+                </a>
+                <a href="https://www.loom.com/share/35145502879044e48f6773f329dd3ad7" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Video
+                </a>
+                <a href="https://github.com/vishalgbalani/decision-auditor" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    Code
+                </a>
+            </div>
+        </div>
+
+        <!-- Build 6 -->
+        <div class="build-card" style="--card-accent: var(--purple);">
+            <div class="card-top">
+                <span class="build-number">Build 06</span>
+                <span class="build-status status-live">Live</span>
+            </div>
+            <div class="card-title">LLM-as-Judge</div>
+            <div class="card-subtitle">Automated Evaluation Agent</div>
+            <p class="card-desc">
+                Automated scoring engine with universal and feedback rubrics. Feed it any LLM output and get structured quality scores — consistency, relevance, completeness, and actionability.
+            </p>
+            <div class="card-lesson">
+                <strong>Key insight:</strong> Universal rubrics fail on domain-specific outputs. You need a feedback rubric layer that adapts scoring criteria to the content type being evaluated.
+            </div>
+            <div class="tech-pills">
+                <span class="pill">FastAPI</span>
+                <span class="pill">OpenAI Agents SDK</span>
+                <span class="pill">GPT-4o-mini</span>
+                <span class="pill">Pydantic</span>
+            </div>
+            <div class="card-links">
+                <a href="https://web-production-4f701c.up.railway.app" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    Live Demo
+                </a>
+                <a href="https://www.loom.com/share/7b78713ef9564cdc848b3925ec46d837" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Video
+                </a>
+                <a href="https://github.com/vishalgbalani/llm-as-judge" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    Code
+                </a>
+            </div>
+        </div>
+
+        <!-- Build 5 -->
+        <div class="build-card" style="--card-accent: var(--green);">
+            <div class="card-top">
+                <span class="build-number">Build 05</span>
+                <span class="build-status status-live">Live</span>
+            </div>
+            <div class="card-title">360° Voice of Customer</div>
+            <div class="card-subtitle">Customer Feedback Analyzer</div>
+            <p class="card-desc">
+                Three input modes — paste reviews, upload CSVs, or point it at URLs. Chunks and processes feedback in two stages: theme extraction, then cross-theme synthesis with actionable recommendations.
+            </p>
+            <div class="card-lesson">
+                <strong>Key insight:</strong> Single-pass analysis misses patterns that only emerge across sources. Two-stage processing — extract themes, then synthesize — catches what a one-shot prompt doesn't.
+            </div>
+            <div class="tech-pills">
+                <span class="pill">FastAPI</span>
+                <span class="pill">SSE Streaming</span>
+                <span class="pill">OpenAI Agents SDK</span>
+                <span class="pill">GPT-4o-mini</span>
+            </div>
+            <div class="card-links">
+                <a href="https://web-production-50d46.up.railway.app" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    Live Demo
+                </a>
+                <a href="https://www.loom.com/share/0fa831b1707945eca3ae4358b8993f28" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Video
+                </a>
+                <a href="https://github.com/vishalgbalani/feedback-analyzer" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    Code
+                </a>
+            </div>
+        </div>
+
+        <!-- Build 4 -->
+        <div class="build-card" style="--card-accent: var(--amber);">
+            <div class="card-top">
+                <span class="build-number">Build 04</span>
+                <span class="build-status status-live">Live</span>
+            </div>
+            <div class="card-title">Marketplace Intelligence</div>
+            <div class="card-subtitle">Multi-Source Market Research Agent</div>
+            <p class="card-desc">
+                Enter a company or product and get competitive intelligence pulled from Tavily web search, Reddit discussions, and JSearch job postings. Cross-references multiple signals to surface what's actually happening.
+            </p>
+            <div class="card-lesson">
+                <strong>Key insight:</strong> Job postings are the most honest signal of a company's real priorities. What they hire for reveals strategy better than press releases.
+            </div>
+            <div class="tech-pills">
+                <span class="pill">FastAPI</span>
+                <span class="pill">Tavily API</span>
+                <span class="pill">Reddit API</span>
+                <span class="pill">JSearch API</span>
+                <span class="pill">GPT-4o-mini</span>
+            </div>
+            <div class="card-links">
+                <a href="https://web-production-fe55b.up.railway.app" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    Live Demo
+                </a>
+                <a href="https://www.loom.com/share/2209aa9c84cd421da28d9d4ba485e4d3" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Video
+                </a>
+                <a href="https://github.com/vishalgbalani/marketplace-agent" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    Code
+                </a>
+            </div>
+        </div>
+
+        <!-- Build 3 -->
+        <div class="build-card" style="--card-accent: var(--cyan);">
+            <div class="card-top">
+                <span class="build-number">Build 03</span>
+                <span class="build-status status-live">Live</span>
+            </div>
+            <div class="card-title">PM Market Intelligence</div>
+            <div class="card-subtitle">Three-Agent Research Pipeline</div>
+            <p class="card-desc">
+                Three specialized agents working in sequence: one gathers market data, one analyzes competitive positioning, and one synthesizes strategic recommendations. The pipeline architecture was the learning.
+            </p>
+            <div class="card-lesson">
+                <strong>Key insight:</strong> Multi-agent pipelines need clear handoff contracts. Without structured output schemas between agents, the pipeline produces inconsistent results.
+            </div>
+            <div class="tech-pills">
+                <span class="pill">OpenAI Agents SDK</span>
+                <span class="pill">GPT-4o-mini</span>
+                <span class="pill">Pydantic</span>
+                <span class="pill">Multi-Agent</span>
+            </div>
+            <div class="card-links">
+                <a href="https://web-production-e7cce.up.railway.app" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    Live Demo
+                </a>
+                <a href="https://www.loom.com/share/2209aa9c84cd421da28d9d4ba485e4d3" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Video
+                </a>
+                <a href="https://github.com/vishalgbalani/company-intel-agent" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    Code
+                </a>
+            </div>
+        </div>
+
+        <!-- Build 2 -->
+        <div class="build-card" style="--card-accent: var(--rose);">
+            <div class="card-top">
+                <span class="build-number">Build 02</span>
+                <span class="build-status status-live">Live</span>
+            </div>
+            <div class="card-title">PRD Critic</div>
+            <div class="card-subtitle">Document Review Agent</div>
+            <p class="card-desc">
+                Paste a PRD and get it scored across 6 dimensions: clarity, completeness, feasibility, user focus, success metrics, and risk coverage. Single-agent architecture — focused scope, fast feedback.
+            </p>
+            <div class="card-lesson">
+                <strong>Key insight:</strong> Structured output with Pydantic transforms a vague "review my doc" prompt into repeatable, comparable scores across documents.
+            </div>
+            <div class="tech-pills">
+                <span class="pill">OpenAI Agents SDK</span>
+                <span class="pill">GPT-4o-mini</span>
+                <span class="pill">Pydantic</span>
+                <span class="pill">Single-Agent</span>
+            </div>
+            <div class="card-links">
+                <a href="https://web-production-762a.up.railway.app" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    Live Demo
+                </a>
+                <a href="https://www.loom.com/share/71dd5696dc4a4da09583d20f78746aae" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Video
+                </a>
+                <a href="https://github.com/vishalgbalani/prd-critic" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    Code
+                </a>
+            </div>
+        </div>
+
+        <!-- Build 1 -->
+        <div class="build-card" style="--card-accent: var(--accent);">
+            <div class="card-top">
+                <span class="build-number">Build 01</span>
+                <span class="build-status status-live">Live</span>
+            </div>
+            <div class="card-title">Research Agent</div>
+            <div class="card-subtitle">Multi-Agent Research Pipeline</div>
+            <p class="card-desc">
+                The one that started it all. A multi-agent pipeline where agents divide a research question into sub-tasks, execute searches, and synthesize findings into a structured brief. Learning to orchestrate agents.
+            </p>
+            <div class="card-lesson">
+                <strong>Key insight:</strong> The OpenAI Agents SDK's handoff pattern is powerful but unforgiving. If you don't define clear agent boundaries, they loop or drop context.
+            </div>
+            <div class="tech-pills">
+                <span class="pill">OpenAI Agents SDK</span>
+                <span class="pill">GPT-4o-mini</span>
+                <span class="pill">Multi-Agent</span>
+                <span class="pill">Pydantic</span>
+            </div>
+            <div class="card-links">
+                <a href="https://web-production-84851.up.railway.app/" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    Live Demo
+                </a>
+                <a href="https://www.loom.com/share/b43552b1ae90479da50267406c66acab" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Video
+                </a>
+                <a href="https://github.com/vishalgbalani/ai-agent-pipeline" target="_blank" class="card-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    Code
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+    <div class="section-header">
+        <h2>About</h2>
+    </div>
+
+    <div class="about-grid">
+        <div class="about-card about-card-wide">
+            <h3>The career behind the code</h3>
+            <p>
+                These agents come from 16+ years of building products where the stakes were real — not from a weekend tutorial.
+            </p>
+            <div class="career-timeline">
+                <div class="career-role">
+                    <span class="career-company">JustEatTakeaway (SkipTheDishes)</span>
+                    <span class="career-title">Group Product Manager</span>
+                    <span class="career-detail">€120M+ P&L across 16 markets. Built an RL/Bayesian real-time pricing platform. Led 4 Senior PMs.</span>
+                </div>
+                <div class="career-role">
+                    <span class="career-company">HelloFresh</span>
+                    <span class="career-title">Lead Product Manager</span>
+                    <span class="career-detail">19 countries, $104M+ impact. Workforce management platform and IoT systems for supply chain operations.</span>
+                </div>
+                <div class="career-role">
+                    <span class="career-company">Plusgrade</span>
+                    <span class="career-title">Senior Technical PM</span>
+                    <span class="career-detail">50+ airline partners. Payment orchestration across 6 PSPs — the kind of integration complexity that teaches you system design.</span>
+                </div>
+                <div class="career-role">
+                    <span class="career-company">OneSpan</span>
+                    <span class="career-title">Senior Product Owner</span>
+                    <span class="career-detail">Cybersecurity and identity verification API platform. Where I learned to build for developers.</span>
+                </div>
+                <div class="career-role">
+                    <span class="career-company">Toyota</span>
+                    <span class="career-title">Senior Product Owner</span>
+                    <span class="career-detail">6 years. Enterprise agile transformation at scale — the foundation that everything else was built on.</span>
+                </div>
+                <div class="career-role">
+                    <span class="career-company">HCL Technologies</span>
+                    <span class="career-title">Account Manager</span>
+                    <span class="career-detail">Pre-sales and program management of RFPs across Aerospace, Oil & Gas, and Medical Devices for Engineering & R&D Services.</span>
+                </div>
+                <div class="career-role">
+                    <span class="career-company">Thermax</span>
+                    <span class="career-title">Process & Proposal Engineer</span>
+                    <span class="career-detail">Thermal engineering pre-sales for boiler and power plant projects. Where the engineering discipline started.</span>
+                </div>
+            </div>
+            <p class="career-education">
+                MIT MicroMasters in Supply Chain Management · MBA (NMIMS) · B.Eng Chemical Engineering
+            </p>
+        </div>
+        <div class="about-card">
+            <h3>What I've learned</h3>
+            <ul>
+                <li>Multi-agent orchestration needs clear contracts, not clever prompts</li>
+                <li>RAG retrieval quality matters more than model choice</li>
+                <li>Structured output (Pydantic) is the difference between a demo and a tool</li>
+                <li>The best feature is knowing when NOT to answer</li>
+                <li>Ship weekly. The compound learning beats any single build.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <span class="footer-text">Built by Vishal Balani. Shipped with Claude Code.</span>
+    <div class="footer-links">
+        <a href="https://github.com/vishalgbalani" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/vishalbalani/" target="_blank">LinkedIn</a>
+    </div>
+</footer>
+
+</body>
+</html>
