@@ -104,6 +104,25 @@
             padding: 140px 24px 80px;
             max-width: 1120px;
             margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 48px;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hero-loop {
+            flex: 0 0 420px;
+            max-width: 420px;
+        }
+
+        .hero-loop img {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid var(--border);
         }
 
         .hero-label {
@@ -502,6 +521,16 @@
                 grid-template-columns: 1fr;
             }
 
+            .hero {
+                flex-direction: column;
+            }
+
+            .hero-loop {
+                flex: none;
+                max-width: 100%;
+                width: 100%;
+            }
+
             .hero-stats {
                 gap: 24px;
             }
@@ -540,38 +569,36 @@
 
 <!-- HERO -->
 <section class="hero">
-    <div class="hero-label">
-        <span class="dot"></span>
-        Building in public
+    <div class="hero-content">
+        <div class="hero-label">
+            <span class="dot"></span>
+            Building in public
+        </div>
+        <h1>AI agents that solve<br><span class="gradient">real PM problems.</span></h1>
+        <p class="hero-desc">
+            I'm Vishal Balani — a Product Leader with 16+ years shipping ML platforms, marketplaces, and supply chain systems across 19 countries. I build AI tools to sharpen the craft.
+        </p>
+        <div class="hero-stats">
+            <div class="stat">
+                <span class="stat-number">8</span>
+                <span class="stat-label">Agents Built</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">2</span>
+                <span class="stat-label">Frameworks</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">15+</span>
+                <span class="stat-label">Articles Published</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">16+</span>
+                <span class="stat-label">Years in Product</span>
+            </div>
+        </div>
     </div>
-    <h1>AI agents that solve<br><span class="gradient">real PM problems.</span></h1>
-    <p class="hero-desc">
-        I'm Vishal Balani — a Product Leader with 16+ years shipping ML platforms, marketplaces, and supply chain systems across 19 countries. I build AI tools to sharpen the craft.
-    </p>
-    <div class="hero-stats">
-        <div class="stat">
-            <span class="stat-number">8</span>
-            <span class="stat-label">Agents Built</span>
-        </div>
-        <div class="stat">
-            <span class="stat-number">2</span>
-            <span class="stat-label">Frameworks</span>
-        </div>
-        <div class="stat">
-            <span class="stat-number">15+</span>
-            <span class="stat-label">Articles Published</span>
-        </div>
-        <div class="stat">
-            <span class="stat-number">16+</span>
-            <span class="stat-label">Years in Product</span>
-        </div>
-    </div>
-</section>
-
-<!-- PM INTELLIGENCE LOOP -->
-<section class="section">
-    <div style="max-width: 960px; margin: 0 auto;">
-        <img src="pm-intelligence-loop.png" alt="The PM Intelligence Loop — Gather Signal, Synthesize, Pressure-test, Evaluate, Query Knowledge" style="width: 100%; border-radius: 12px; border: 1px solid var(--border);">
+    <div class="hero-loop">
+        <img src="pm-intelligence-loop.png" alt="The PM Intelligence Loop — Gather Signal, Synthesize, Pressure-test, Evaluate, Query Knowledge">
     </div>
 </section>
 
